@@ -497,7 +497,75 @@
                     isLayersListExpanded = !isLayersListExpanded;
                 }, 500);
             }  
-        });       
+        });  
+		var filterGenangan = L.control({ position: 'topright' });
+
+filterGenangan.onAdd = function(map) {
+    var div = L.DomUtil.create('div', 'filter-genangan');
+
+    div.style.background = 'white';
+    div.style.padding = '12px';
+    div.style.borderRadius = '8px';
+    div.style.boxShadow = '0 1px 5px rgba(0,0,0,0.3)';
+    div.style.width = '190px';
+    div.style.fontFamily = 'Arial';
+
+    var judul = document.createElement('div');
+    judul.textContent = 'Filter Genangan Air';
+    judul.style.fontWeight = 'bold';
+    judul.style.marginBottom = '8px';
+
+    var pilih = document.createElement('select');
+    pilih.style.width = '100%';
+    pilih.style.padding = '7px';
+
+    var semua = document.createElement('option');
+    semua.value = '';
+    semua.textContent = 'Semua Kecamatan';
+    pilih.appendChild(semua);
+
+    var daftarKecamatan = [
+        ...new Set(
+            json_GenanganAir_1.features
+                .map(f => f.properties.kecamatan)
+                .filter(Boolean)
+        )
+    ].sort();
+
+    daftarKecamatan.forEach(function(nama) {
+        var opsi = document.createElement('option');
+        opsi.value = nama;
+        opsi.textContent = nama;
+        pilih.appendChild(opsi);
+    });
+
+    pilih.addEventListener('change', function() {
+        var pilihan = this.value;
+
+        layer_GenanganAir_1.eachLayer(function(layer) {
+            var kecamatan = layer.feature.properties.kecamatan;
+
+            if (pilihan === '' || kecamatan === pilihan) {
+                layer.setStyle(style_GenanganAir_1_0(layer.feature));
+            } else {
+                layer.setStyle({
+                    opacity: 0,
+                    fillOpacity: 0
+                });
+            }
+        });
+    });
+
+    div.appendChild(judul);
+    div.appendChild(pilih);
+
+    L.DomEvent.disableClickPropagation(div);
+    L.DomEvent.disableScrollPropagation(div);
+
+    return div;
+};
+
+filterGenangan.addTo(map);
         setBounds();
         </script>        
     </body>
