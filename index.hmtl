@@ -1,0 +1,17 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0; url=qgis2web_2026_10_07-18_08_27_941528/index.html">
+    <title>WebGIS Jakarta</title>
+</head>
+<body>
+    <p>Membuka WebGIS...</p>
+    <script>
+        window.location.replace(
+            "qgis2web_2026_10_07-18_08_27_941528/index.html"
+        );
+    </script>
+</body>
+</html>
